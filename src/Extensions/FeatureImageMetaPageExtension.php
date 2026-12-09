@@ -60,6 +60,10 @@ class FeatureImageMetaPageExtension extends Extension
 
     public function updateCMSFields(FieldList $fields): void
     {
+        $fields->removeByName([
+            'MetaImageMode',
+        ]);
+
         $imageField = $fields->dataFieldByName('MetaImage');
         if (!$imageField instanceof FormField) {
             return;
